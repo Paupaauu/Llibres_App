@@ -144,6 +144,10 @@ nav button.on img.ic{opacity:1;filter:none;transform:scale(1.08)}
 .dpgrid .wd{font-size:11px;color:var(--muted);text-align:center;padding:4px 0}
 .dpfoot{display:flex;gap:8px;margin-top:14px}.dpfoot .btn{flex:1}
 .photobtn{width:100%;margin-top:10px}
+.help{margin-top:14px;font-size:14px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.help summary{font-weight:600;cursor:pointer}.help ol,.help ul{padding-left:20px;margin:8px 0}.help li{margin:5px 0}.help p{margin:8px 0 0}
+.help code{font-size:12px;background:var(--card);padding:1px 5px;border-radius:5px;word-break:break-all}
+#cfgBg .sheet{max-height:90vh;overflow-y:auto}
 .gear{border:0;background:none;font-size:20px;cursor:pointer;opacity:.6;padding:6px;align-self:flex-start}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--accent2) 22%,transparent);color:#9a6400;vertical-align:middle}
 @media (prefers-color-scheme:dark){.tag{color:#f0bd5c}}
@@ -288,6 +292,23 @@ nav button.on img.ic{opacity:1;filter:none;transform:scale(1.08)}
     <label>URL de l'API (la /exec de la implementació pública)</label><input id="cfgUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
     <label>Clau secreta</label><input id="cfgToken" placeholder="La clau que t'ha donat createApiToken" autocomplete="off">
     <button type="button" class="btn" id="cfgSave" style="width:100%;margin-top:14px">Connectar</button>
+    <details class="help">
+      <summary>📘 Com fer-la servir en un altre dispositiu</summary>
+      <ol>
+        <li>Obri <b>paupaauu.github.io/Llibres_App</b> en el navegador.</li>
+        <li>Enganxa la <b>URL de l'API</b>: la <code>/exec</code> de la implementació amb accés <b>«Qualsevol usuari»</b> (Apps Script → Implementa → Gestiona les implementacions).</li>
+        <li>Enganxa la <b>clau secreta</b> (la de <code>createApiToken</code>) i prem <b>Connectar</b>.</li>
+        <li>iPhone: <b>Compartir → Afegir a la pantalla d'inici</b>.</li>
+      </ol>
+      <p><b>Si falla:</b></p>
+      <ul>
+        <li><i>No es pot connectar / Failed to fetch</i>: la URL no és la de «Qualsevol usuari» o no acaba en <code>/exec</code>.</li>
+        <li><i>Clau secreta incorrecta</i>: revisa-la. Si l'has perduda, torna a executar <code>createApiToken</code> i posa la nova en tots els dispositius.</li>
+        <li>Prova en incògnit: <code>URL?fn=getBooks&amp;token=CLAU</code> ha de mostrar <code>{"ok":true…</code></li>
+        <li>Després de canviar el codi: Gestiona les implementacions → llapis → <b>Versió nova</b>.</li>
+      </ul>
+    </details>
+    <button type="button" class="btn ghost" id="cfgClose" style="width:100%;margin-top:10px">Tancar</button>
   </div>
 </div>
 
@@ -1148,6 +1169,7 @@ function showConfig(msg) {
   $('#cfgBg').classList.remove('hidden');
   if (msg && msg !== 'NO_CONFIG') toast(msg);
 }
+$('#cfgClose').onclick = () => $('#cfgBg').classList.add('hidden');
 $('#cfgSave').onclick = () => {
   API.url = $('#cfgUrl').value.trim().split('?')[0].replace(/\/+$/, ''); API.token = $('#cfgToken').value.trim();
   lsSet('apiUrl', API.url); lsSet('apiToken', API.token);
