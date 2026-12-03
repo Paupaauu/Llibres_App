@@ -1,0 +1,9 @@
+{
+  "name": "Les meues lectures",
+  "short_name": "Lectures",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5efe6",
+  "theme_color": "#f5efe6",
+  "icons": [{ "src": "icona.png", "sizes": "512x512", "type": "image/png" }]
+}
